@@ -873,4 +873,85 @@ async def on_message(message):
                 "Я не просто бот, я часть этого сервера. "
                 "Создан, чтобы развлекать участников, "
                 "помогать игрокам и добавлять немного хаоса! 😈"
-     
+            ),
+            color=discord.Color.red()
+        )
+        embed.add_field(
+            name="🤖 Кто я?",
+            value=(
+                "• Discord-бот нового поколения.\n"
+                "• Умею создавать карточки профилей.\n"
+                "• Показываю информацию Steam, CS2 и FACEIT.\n"
+                "• Приветствую новых участников.\n"
+                "• Развлекаю участников разными командами.\n"
+                "• Всегда готов к новым приключениям!"
+            ),
+            inline=False
+        )
+        embed.add_field(
+            name="👑 Мой создатель",
+            value=(
+                "**Fieper**\n\n"
+                "Именно Fieper придумал и создал меня. "
+                "Он развивает мой функционал, добавляет "
+                "новые возможности и делает меня лучше!"
+            ),
+            inline=False
+        )
+        embed.add_field(
+            name="🔥 Моя миссия",
+            value=(
+                "Сделать этот сервер интереснее, "
+                "объединять игроков и приносить "
+                "немного TOXIC-атмосферы!"
+            ),
+            inline=False
+        )
+        embed.set_footer(text="TOXIC BOT • Created by Fieper")
+        if bot.user and bot.user.avatar:
+            embed.set_thumbnail(url=bot.user.avatar.url)
+        await message.reply(embed=embed)
+
+    elif content.startswith("кто ") and message.mentions:
+        member = message.mentions[0]
+        animal = random.choice(animals)
+        await message.reply(f"🔮 {member.mention} сегодня: **{animal}**!")
+
+    elif content == "на какой я лвл играю":
+        level = random.randint(1, 10)
+        await message.reply(f"🎮 Твой уровень: **{level} LVL**!")
+
+    elif content.startswith("а он на сколько ") and message.mentions:
+        member = message.mentions[0]
+        level = random.randint(1, 10)
+        await message.reply(f"🎮 {member.mention} играет на **{level} LVL**!")
+
+    await bot.process_commands(message)
+
+
+# =====================================
+# ЗАПУСК БОТА
+# =====================================
+
+@bot.event
+async def on_ready():
+    try:
+        synced = await bot.tree.sync()
+        print("================================")
+        print(f"Бот запущен: {bot.user}")
+        print(f"Зарегистрировано команд: {len(synced)}")
+        print("Команды загружены!")
+        print("Автомодерация включена!")
+        print("Steam / CS2 / FACEIT доступны!")
+        print("Ожидание новых участников...")
+        print("================================")
+    except Exception as error:
+        print(f"Ошибка синхронизации команд: {error}")
+
+
+TOKEN = os.getenv("DISCORD_TOKEN")
+
+if not TOKEN:
+    raise RuntimeError("Не задан DISCORD_TOKEN!")
+
+bot.run(TOKEN)
